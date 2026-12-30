@@ -58,10 +58,11 @@ import {CanvasEditor} from './components/CanvasEditor';
 import {RightInspector} from './components/RightInspector';
 import {TemplatesView} from './components/TemplatesView';
 import {ConnectionView} from './components/ConnectionView';
+import {InstallGuideView} from './components/InstallGuideView';
 import {PrintModal} from './components/PrintModal';
 import {SaveTemplateModal} from './components/SaveTemplateModal';
 
-type AppView = 'editor' | 'templates' | 'connection';
+type AppView = 'editor' | 'templates' | 'connection' | 'install';
 
 interface ToastMessage {
   id: number;
@@ -637,6 +638,7 @@ export default function App() {
               {id: 'editor', label: 'Уредувач'},
               {id: 'templates', label: 'Шаблони'},
               {id: 'connection', label: 'Поврзување'},
+              {id: 'install', label: 'Инсталација'},
             ] as const
           ).map((item) => (
             <button
@@ -912,6 +914,8 @@ export default function App() {
           onUpdateSettings={handleUpdateSettings}
         />
       )}
+
+      {view === 'install' && <InstallGuideView />}
 
       {/* Modals */}
       <PrintModal

@@ -11,6 +11,8 @@ import type {
   ShapeElement,
   StickerElement,
 } from '../types/label';
+import botanicalArtUrl from '../assets/images/botanical_thermal_art_1798617774116.jpg';
+import printerHeroUrl from '../assets/images/phomemo_desk_setup_1798617774988.jpg';
 
 export const PAPER_PRESETS: PaperSizePreset[] = [
   {
@@ -275,8 +277,8 @@ export const VECTOR_STICKERS: VectorStickerDef[] = [
   },
 ];
 
-export const BOTANICAL_ART_URL = '/src/assets/images/botanical_thermal_art_1798617774116.jpg';
-export const PRINTER_HERO_URL = '/src/assets/images/phomemo_desk_setup_1798617774988.jpg';
+export const BOTANICAL_ART_URL = botanicalArtUrl;
+export const PRINTER_HERO_URL = printerHeroUrl;
 
 const nowIso = () => new Date().toISOString();
 
