@@ -73,22 +73,32 @@ app.whenReady().then(createMainWindow);
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
 `;
 
-const BUILD_BAT_CODE = `@echo off
-chcp 65001 >nul
-echo Градење на ТермоПечат Windows 11 EXE...
-call npm install
-call npm install --save-dev electron electron-builder
-set ELECTRON_BUILD=true
-call npm run build
-call npx electron-builder --win --config electron-builder.json --c.extraMetadata.main=electron/main.cjs
-echo Готово! EXE датотеките се во папката release\\
-explorer release
-pause
-`;
+const BUILD_BAT_CODE = [
+  '@echo off',
+  'setlocal',
+  'echo TermoPecat - Windows 11 EXE Build Script',
+  'echo.',
+  'where node >nul 2>nul',
+  'if errorlevel 1 (',
+  '  echo [ERROR] Node.js is not installed. Download LTS from https://nodejs.org/',
+  '  pause',
+  '  exit /b 1',
+  ')',
+  'call npm install --legacy-peer-deps || (pause & exit /b 1)',
+  'call npm install --save-dev electron electron-builder --legacy-peer-deps || (pause & exit /b 1)',
+  'set "ELECTRON_BUILD=true"',
+  'call npm run build || (pause & exit /b 1)',
+  'call npx electron-builder --win --config electron-builder.json || (pause & exit /b 1)',
+  'echo DONE! Files are in the release folder.',
+  'if exist release explorer release',
+  'pause',
+  '',
+].join('\r\n');
 
 const BUILDER_JSON_CODE = `{
   "appId": "mk.termopecat.phomemo",
   "productName": "ТермоПечат",
+  "extraMetadata": { "main": "electron/main.cjs" },
   "directories": { "output": "release" },
   "files": ["dist/**/*", "electron/**/*", "public/pwa-512x512.png", "package.json"],
   "win": {
@@ -109,11 +119,11 @@ const BUILDER_JSON_CODE = `{
 }
 `;
 
-const POWERSHELL_COMMANDS = `npm install
-npm install --save-dev electron electron-builder
+const POWERSHELL_COMMANDS = `npm install --legacy-peer-deps
+npm install --save-dev electron electron-builder --legacy-peer-deps
 $env:ELECTRON_BUILD="true"
 npm run build
-npx electron-builder --win --config electron-builder.json --c.extraMetadata.main=electron/main.cjs`;
+npx electron-builder --win --config electron-builder.json`;
 
 export const InstallGuideView: React.FC = () => {
   const [tab, setTab] = useState<GuideTab>('edge');
@@ -312,7 +322,7 @@ export const InstallGuideView: React.FC = () => {
                   <ol className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-slate-600">
                     <li>1. Инсталирајте <span className="font-semibold">Node.js LTS</span> од <span className="font-mono">nodejs.org</span>.</li>
                     <li>2. Преземете ја папката со проектот на Windows 11.</li>
-                    <li>3. Кликнете двапати на <span className="font-mono font-semibold text-slate-900">build-windows-exe.bat</span>.</li>
+                    <li>3. Кликнете двапати на <span className="font-mono font-semibold text-slate-900">build-windows-exe.bat</span> (или во PowerShell напишете <span className="font-mono font-semibold text-slate-900">.\build-windows-exe.bat</span>).</li>
                     <li>4. По завршувањето, отворете ја папката <span className="font-mono">release\</span>.</li>
                   </ol>
                 </div>

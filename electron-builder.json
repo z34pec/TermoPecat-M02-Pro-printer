@@ -2,6 +2,9 @@
   "appId": "mk.termopecat.phomemo",
   "productName": "ТермоПечат",
   "copyright": "ТермоПечат — Phomemo M02 PRO",
+  "extraMetadata": {
+    "main": "electron/main.cjs"
+  },
   "directories": {
     "output": "release"
   },

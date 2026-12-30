@@ -56,7 +56,8 @@ Microsoft Edge е вграден во Windows 11 и има целосна под
 
 ### Автоматска постапка (најлесно)
 1. Отворете ја папката `C:\TermoPecat`.
-2. Кликнете двапати на датотеката **`build-windows-exe.bat`**.
+2. Кликнете двапати на датотеката **`build-windows-exe.bat`** во File Explorer.
+   - *Ако ја стартувате од **PowerShell***, напишете со точка и коса црта: `.\build-windows-exe.bat`
 3. Скриптата автоматски ќе ги изврши сите 4 чекори:
    - Инсталирање на основните npm пакети
    - Инсталирање на `electron` и `electron-builder`
@@ -71,17 +72,17 @@ Microsoft Edge е вграден во Windows 11 и има целосна под
 
 ```powershell
 # 1. Инсталирајте ги зависностите
-npm install
+npm install --legacy-peer-deps
 
 # 2. Инсталирајте Electron и Electron Builder
-npm install --save-dev electron electron-builder
+npm install --save-dev electron electron-builder --legacy-peer-deps
 
 # 3. Изградете ја апликацијата со релативни патеки за Electron
 $env:ELECTRON_BUILD="true"
 npm run build
 
 # 4. Генерирајте ги Windows 11 .EXE датотеките
-npx electron-builder --win --config electron-builder.json --c.extraMetadata.main=electron/main.cjs
+npx electron-builder --win --config electron-builder.json
 ```
 
 ### Совет за Windows SmartScreen и слики
