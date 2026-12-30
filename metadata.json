@@ -1,0 +1,6 @@
+{
+  "name": "ТермоПечат",
+  "description": "Десктоп апликација за Windows 11 за дизајнирање и печатење етикети и стикери на Phomemo M02 PRO термички принтер преку Bluetooth.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

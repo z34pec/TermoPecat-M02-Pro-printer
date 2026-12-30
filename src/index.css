@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-fluent: #0067c0;
+  --color-fluent-hover: #0055a0;
+  --color-fluent-active: #004584;
+  --color-desk: #eef1f5;
+  --color-surface: #ffffff;
+  --color-hairline: #dde2e9;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #0067c0;
+    outline-offset: 2px;
+  }
+}
+
+.desk-grid {
+  background-color: #eef1f5;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.11) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.paper-surface {
+  background-color: #fcfcfa;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 12px 32px -8px rgba(15, 23, 42, 0.14);
+}
+
+.paper-serrated-bottom {
+  background-image: linear-gradient(135deg, #fcfcfa 50%, transparent 50%),
+    linear-gradient(225deg, #fcfcfa 50%, transparent 50%);
+  background-position: 0 0;
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom slim Windows 11 style scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.32);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #thermal-system-print-target,
+  #thermal-system-print-target * {
+    visibility: visible;
+  }
+  #thermal-system-print-target {
+    position: fixed;
+    left: 0;
+    top: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none !important;
+  }
+}
