@@ -53,8 +53,8 @@ if errorlevel 1 (
 echo.
 echo ========================================================
 echo   DONE! Your EXE files are inside the "release" folder:
-echo     - TermoPecat-*-nsis-win11.exe (Installer)
-echo     - TermoPecat-*-portable-win11.exe (Portable)
+echo     - TermoPecat-*-Setup-win11.exe (Installer)
+echo     - TermoPecat-*-Portable-win11.exe (Portable)
 echo ========================================================
 if exist release explorer release
 pause

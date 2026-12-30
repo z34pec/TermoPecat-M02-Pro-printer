@@ -106,15 +106,18 @@ const BUILDER_JSON_CODE = `{
       { "target": "nsis", "arch": ["x64"] },
       { "target": "portable", "arch": ["x64"] }
     ],
-    "icon": "public/pwa-512x512.png",
-    "artifactName": "TermoPecat-\${version}-\${target}-win11.\${ext}"
+    "icon": "public/pwa-512x512.png"
   },
   "nsis": {
     "oneClick": false,
     "allowToChangeInstallationDirectory": true,
     "createDesktopShortcut": true,
     "createStartMenuShortcut": true,
-    "shortcutName": "ТермоПечат"
+    "shortcutName": "ТермоПечат",
+    "artifactName": "TermoPecat-\${version}-Setup-win11.\${ext}"
+  },
+  "portable": {
+    "artifactName": "TermoPecat-\${version}-Portable-win11.\${ext}"
   }
 }
 `;
