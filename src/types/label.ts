@@ -122,8 +122,24 @@ export interface SavedTemplate extends LabelDocument {
   thumbnail?: string;
 }
 
+export type PrinterModel = 'm02-pro' | 'm02l' | 'm02';
+
+export interface PrinterProfile {
+  id: PrinterModel;
+  name: string;
+  shortName: string;
+  dpi: PrinterDpi;
+  dotsPerLine: number;
+  printheadWidthMm: number;
+  paperWidthMm: number;
+  chunkSizeBytes: number;
+  chunkDelayMs: number;
+  description: string;
+}
+
 export interface PrinterSettings {
-  dpi: PrinterDpi; // Phomemo M02 PRO = 300 DPI (576 dots across 48mm printhead)
+  model: PrinterModel;
+  dpi: PrinterDpi; // M02 PRO = 300 DPI (576 dots), M02L / M02 = 203 DPI (384 dots)
   printheadWidthMm: number; // 48mm physical printhead for 50/53mm roll
   density: number; // 1 (light) to 5 (dark)
   feedLines: number; // blank lines to feed after print

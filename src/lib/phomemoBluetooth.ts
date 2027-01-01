@@ -1,7 +1,7 @@
-import type {PrinterSettings} from '../types/label';
+import type {PrinterModel, PrinterSettings} from '../types/label';
 
 /**
- * Known BLE Service & Characteristic UUIDs used by Phomemo M02 / M02 PRO / M02S
+ * Known BLE Service & Characteristic UUIDs used by Phomemo M02 / M02L / M02 PRO / M02S / T02
  * and compatible ESC/POS thermal pocket printers on Windows 11.
  */
 const PHOMEMO_SERVICE_UUIDS = [
@@ -21,6 +21,28 @@ const PHOMEMO_WRITE_CHAR_UUIDS = [
   '0000ffe1-0000-1000-8000-00805f9b34fb',
   '0000ae01-0000-1000-8000-00805f9b34fb',
 ];
+
+const PHOMEMO_NOTIFY_CHAR_UUIDS = [
+  '0000ff03-0000-1000-8000-00805f9b34fb',
+];
+
+/**
+ * Detect Phomemo model from advertised Bluetooth device name so M02L (203 DPI / 384 dots)
+ * and M02 PRO (300 DPI / 576 dots) auto-configure immediately after pairing.
+ */
+export function detectPrinterModel(deviceName?: string | null): PrinterModel | null {
+  if (!deviceName) return null;
+  if (/m02l/i.test(deviceName)) return 'm02l';
+  if (/m02\s*pro|m02s/i.test(deviceName)) return 'm02-pro';
+  if (/\bm02\b|m02x|m02d|t02/i.test(deviceName)) return 'm02';
+  return null;
+}
+
+export function getPrinterModelLabel(model?: PrinterModel): string {
+  if (model === 'm02l') return 'Phomemo M02L';
+  if (model === 'm02') return 'Phomemo M02 / T02';
+  return 'Phomemo M02 PRO';
+}
 
 type BleCharacteristicLike = {
   uuid: string;
@@ -62,11 +84,11 @@ export function isWebSerialSupported(): boolean {
 }
 
 /**
- * Connect to a Phomemo M02 PRO printer via Web Bluetooth (BLE) in Edge/Chrome on Windows 11.
+ * Connect to a Phomemo M02 PRO / M02L / M02 printer via Web Bluetooth (BLE) in Edge/Chrome on Windows 11.
  */
 export async function connectPhomemoBle(
   onDisconnect: () => void
-): Promise<{deviceName: string}> {
+): Promise<{deviceName: string; detectedModel: PrinterModel | null}> {
   if (!isWebBluetoothSupported()) {
     throw new Error(
       'Овој прелистувач не поддржува Web Bluetooth. Користете Microsoft Edge или Google Chrome на Windows 11.'
@@ -119,8 +141,23 @@ export async function connectPhomemoBle(
   if (!chosenChar) {
     device.gatt.disconnect();
     throw new Error(
-      'Не е пронајден канал за печатење (Write Characteristic). Проверете дали е избран Phomemo M02 PRO.'
+      'Не е пронајден канал за печатење (Write Characteristic). Проверете дали е избран Phomemo M02 PRO / M02L.'
     );
+  }
+
+  // Subscribe to status notifications (FF03) if available (used by M02L for paper/temperature feedback)
+  for (const service of services) {
+    const chars = await service.getCharacteristics();
+    for (const ch of chars) {
+      if (PHOMEMO_NOTIFY_CHAR_UUIDS.includes(ch.uuid.toLowerCase()) && ch.properties.notify) {
+        const notifyCh = ch as BleCharacteristicLike & {startNotifications?: () => Promise<void>};
+        if (typeof notifyCh.startNotifications === 'function') {
+          notifyCh.startNotifications().catch(() => {
+            // Optional notification channel — ignore if OS refuses subscription
+          });
+        }
+      }
+    }
   }
 
   device.addEventListener('gattserverdisconnected', () => {
@@ -131,7 +168,8 @@ export async function connectPhomemoBle(
 
   activeBleDevice = device;
   activeBleChar = chosenChar;
-  return {deviceName: device.name || 'Phomemo M02 PRO'};
+  const deviceName = device.name || 'Phomemo M02 PRO / M02L';
+  return {deviceName, detectedModel: detectPrinterModel(device.name)};
 }
 
 /**
@@ -155,7 +193,7 @@ export async function connectPhomemoSerial(): Promise<{deviceName: string}> {
   const port = await serial.requestPort();
   await port.open({baudRate: 115200});
   activeSerialPort = port;
-  return {deviceName: 'Phomemo M02 PRO (COM порта)'};
+  return {deviceName: 'Phomemo M02 PRO / M02L (COM порта)'};
 }
 
 export async function disconnectPrinter(): Promise<void> {
@@ -180,7 +218,7 @@ export async function disconnectPrinter(): Promise<void> {
 }
 
 /**
- * Convert a rendered 1-bit monochrome canvas into the exact Phomemo M02 PRO
+ * Convert a rendered 1-bit monochrome canvas into the exact Phomemo M02 PRO / M02L
  * ESC/POS raster byte stream (`1B 40`, density command, `1D 76 30 00 ...`, feed).
  */
 export function encodeCanvasToPhomemoEscPos(
@@ -188,8 +226,8 @@ export function encodeCanvasToPhomemoEscPos(
   settings: PrinterSettings
 ): Uint8Array {
   // Phomemo M02 PRO native printhead width: 576 dots at 300 DPI (72 bytes/line)
-  // M02 standard width: 384 dots at 203 DPI (48 bytes/line)
-  const targetWidthDots = settings.dpi === 300 ? 576 : 384;
+  // Phomemo M02L / M02 / T02 width: 384 dots at 203 DPI (48 bytes/line)
+  const targetWidthDots = settings.model === 'm02-pro' && settings.dpi === 300 ? 576 : 384;
   const bytesPerRow = targetWidthDots / 8;
 
   const ratio = sourceCanvas.height / sourceCanvas.width;

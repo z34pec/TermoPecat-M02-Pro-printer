@@ -11,12 +11,13 @@ import type {
   DitherMode,
   PrintHistoryEntry,
   PrinterConnectionState,
-  PrinterDpi,
+  PrinterModel,
   PrinterSettings,
 } from '../types/label';
-import {DITHER_OPTIONS, PRINTER_HERO_URL} from '../data/presets';
+import {DITHER_OPTIONS, PRINTER_HERO_URL, PRINTER_PROFILES} from '../data/presets';
 import {
   downloadWindowsHelperScript,
+  getPrinterModelLabel,
   isWebBluetoothSupported,
   isWebSerialSupported,
 } from '../lib/phomemoBluetooth';
@@ -57,11 +58,12 @@ export const ConnectionView: React.FC<ConnectionViewProps> = ({
                 Windows 11 · Bluetooth конекција
               </p>
               <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
-                Поврзување со Phomemo M02 PRO
+                Поврзување со Phomemo M02 PRO / M02L
               </h1>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600">
                 Поврзете го принтерот директно преку Web Bluetooth (BLE) или преку
                 спарената Bluetooth COM порта (Web Serial) во Microsoft Edge или Google Chrome.
+                Моделот M02L (203 DPI) и M02 PRO (300 DPI) се препознаваат автоматски.
               </p>
 
               {/* Live Connection Readout */}
@@ -75,7 +77,7 @@ export const ConnectionView: React.FC<ConnectionViewProps> = ({
                         : connection.status === 'printing'
                           ? `Се печати... (${connection.progress}%)`
                           : isConnected
-                            ? connection.deviceName || 'Phomemo M02 PRO'
+                            ? connection.deviceName || getPrinterModelLabel(settings.model)
                             : 'Не е поврзан'}
                     </div>
                     {isConnected && (
@@ -169,21 +171,41 @@ export const ConnectionView: React.FC<ConnectionViewProps> = ({
               Калибрација и квалитет на печат
             </h2>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-600">
-                  Резолуција на модел
+                <label className="mb-2 block text-xs font-medium text-slate-600">
+                  Модел на принтер
                 </label>
-                <select
-                  value={settings.dpi}
-                  onChange={(e) =>
-                    onUpdateSettings({dpi: Number(e.target.value) as PrinterDpi})
-                  }
-                  className="w-full rounded-lg border border-[#d6dce5] bg-white px-3 py-2 text-xs text-slate-900"
-                >
-                  <option value={300}>300 DPI — Phomemo M02 PRO (576 точки)</option>
-                  <option value={203}>203 DPI — Стандарден M02 (384 точки)</option>
-                </select>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  {PRINTER_PROFILES.map((profile) => {
+                    const active = (settings.model || 'm02-pro') === profile.id;
+                    return (
+                      <button
+                        key={profile.id}
+                        type="button"
+                        onClick={() =>
+                          onUpdateSettings({
+                            model: profile.id as PrinterModel,
+                            dpi: profile.dpi,
+                            printheadWidthMm: profile.printheadWidthMm,
+                            chunkSizeBytes: profile.chunkSizeBytes,
+                            chunkDelayMs: profile.chunkDelayMs,
+                          })
+                        }
+                        className={`rounded-lg border px-3 py-2.5 text-left transition-colors ${
+                          active
+                            ? 'border-[#0067C0] bg-[#f0f6fc] text-[#004584]'
+                            : 'border-[#e3e7ee] bg-white text-slate-700 hover:bg-slate-50'
+                        }`}
+                      >
+                        <div className="text-xs font-bold">{profile.shortName}</div>
+                        <div className="mt-0.5 font-mono text-[10px] text-slate-500 tabular-nums">
+                          {profile.dpi} DPI · {profile.dotsPerLine} точки
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <div>
@@ -296,11 +318,11 @@ export const ConnectionView: React.FC<ConnectionViewProps> = ({
               <ol className="mt-4 space-y-3 text-xs leading-relaxed text-slate-600">
                 <li>
                   <span className="font-semibold text-slate-900">01. Вклучете го принтерот:</span>{' '}
-                  Задржете го копчето на Phomemo M02 PRO додека свети зелената сијаличка.
+                  Задржете го копчето на Phomemo M02 PRO или M02L додека свети зелената сијаличка.
                 </li>
                 <li>
                   <span className="font-semibold text-slate-900">02. Спарете во Windows 11:</span>{' '}
-                  Отворете <span className="font-mono text-[11px]">Settings → Bluetooth &amp; devices → Add device</span> и изберете <span className="font-semibold">M02 PRO</span>.
+                  Отворете <span className="font-mono text-[11px]">Settings → Bluetooth &amp; devices → Add device</span> и изберете <span className="font-semibold">M02 PRO</span> или <span className="font-semibold">M02L</span>.
                 </li>
                 <li>
                   <span className="font-semibold text-slate-900">03. Поврзете овде:</span>{' '}

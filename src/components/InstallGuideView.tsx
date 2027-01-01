@@ -37,7 +37,7 @@ function createMainWindow() {
     height: 860,
     minWidth: 1024,
     minHeight: 680,
-    title: 'ТермоПечат — Phomemo M02 PRO',
+    title: 'ТермоПечат — Phomemo M02 PRO / M02L',
     backgroundColor: '#eef1f5',
     autoHideMenuBar: true,
     icon: path.join(__dirname, '..', 'public', 'pwa-512x512.png'),
@@ -55,14 +55,14 @@ function createMainWindow() {
 
   mainWindow.webContents.on('select-bluetooth-device', (event, list, cb) => {
     event.preventDefault();
-    const match = list.find((d) => /phomemo|m02|m03|t02/i.test(d.deviceName || ''));
+    const match = list.find((d) => /phomemo|m02l|m02|m03|m110|t02|mr\\.?in/i.test(d.deviceName || ''));
     if (match) cb(match.deviceId);
   });
 
   mainWindow.webContents.session.on('select-serial-port', (event, ports, _wc, cb) => {
     event.preventDefault();
     const preferred =
-      ports.find((p) => /bluetooth|phomemo|m02/i.test(p.displayName || '')) || ports[0];
+      ports.find((p) => /bluetooth|phomemo|m02l|m02/i.test(p.displayName || '')) || ports[0];
     cb(preferred ? preferred.portId : '');
   });
 
@@ -245,7 +245,7 @@ export const InstallGuideView: React.FC = () => {
               </li>
               <li>
                 <div className="font-semibold text-slate-900">
-                  04. Поврзете го Phomemo M02 PRO
+                  04. Поврзете го Phomemo M02 PRO / M02L
                 </div>
                 <p className="mt-1 text-xs leading-relaxed text-slate-600">
                   Прво спарете го принтерот во <span className="font-mono">Windows Settings → Bluetooth &amp; devices</span>, потоа во ТермоПечат отворете го табот <span className="font-semibold">Поврзување</span> и кликнете <span className="font-semibold">Поврзи преку Bluetooth (BLE)</span>.
@@ -297,7 +297,7 @@ export const InstallGuideView: React.FC = () => {
                   04. Дозволете Bluetooth пристап
                 </div>
                 <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                  Кога ќе кликнете <span className="font-semibold">Поврзи преку Bluetooth (BLE)</span>, Chrome ќе отвори мал список со уреди во близина. Изберете <span className="font-semibold">M02 PRO</span> и кликнете <span className="font-semibold">Pair</span>.
+                  Кога ќе кликнете <span className="font-semibold">Поврзи преку Bluetooth (BLE)</span>, Chrome ќе отвори мал список со уреди во близина. Изберете <span className="font-semibold">M02 PRO</span> или <span className="font-semibold">M02L</span> и кликнете <span className="font-semibold">Pair</span>.
                 </p>
               </li>
             </ol>

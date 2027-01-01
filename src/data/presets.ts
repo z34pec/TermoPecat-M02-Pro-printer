@@ -2,6 +2,7 @@ import type {
   DitherMode,
   LabelDocument,
   PaperSizePreset,
+  PrinterProfile,
   PrinterSettings,
   SavedTemplate,
   TextElement,
@@ -84,7 +85,47 @@ export const DITHER_OPTIONS: {value: DitherMode; label: string; hint: string}[] 
   {value: 'threshold', label: 'Чисто црно-бело', hint: 'Најостар за логоа и цртежи'},
 ];
 
+export const PRINTER_PROFILES: PrinterProfile[] = [
+  {
+    id: 'm02-pro',
+    name: 'Phomemo M02 PRO',
+    shortName: 'M02 PRO',
+    dpi: 300,
+    dotsPerLine: 576,
+    printheadWidthMm: 48,
+    paperWidthMm: 53,
+    chunkSizeBytes: 128,
+    chunkDelayMs: 18,
+    description: '300 DPI · 576 точки · Висока острина',
+  },
+  {
+    id: 'm02l',
+    name: 'Phomemo M02L',
+    shortName: 'M02L',
+    dpi: 203,
+    dotsPerLine: 384,
+    printheadWidthMm: 48,
+    paperWidthMm: 53,
+    chunkSizeBytes: 100,
+    chunkDelayMs: 22,
+    description: '203 DPI · 384 точки · Bluetooth 4.0 BLE',
+  },
+  {
+    id: 'm02',
+    name: 'Phomemo M02 / T02',
+    shortName: 'M02 / T02',
+    dpi: 203,
+    dotsPerLine: 384,
+    printheadWidthMm: 48,
+    paperWidthMm: 53,
+    chunkSizeBytes: 100,
+    chunkDelayMs: 20,
+    description: '203 DPI · 384 точки · Стандарден модел',
+  },
+];
+
 export const DEFAULT_PRINTER_SETTINGS: PrinterSettings = {
+  model: 'm02-pro',
   dpi: 300,
   printheadWidthMm: 48,
   density: 3,

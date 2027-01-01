@@ -18,6 +18,7 @@ import {
   downloadBinaryFile,
   downloadDataUrl,
   encodeCanvasToPhomemoEscPos,
+  getPrinterModelLabel,
 } from '../lib/phomemoBluetooth';
 
 interface PrintModalProps {
@@ -129,7 +130,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({
         <div className="flex items-center justify-between border-b border-[#eef1f5] px-6 py-4">
           <div>
             <h2 className="text-base font-bold text-slate-900">
-              Печатење на Phomemo M02 PRO
+              Печатење на {getPrinterModelLabel(settings.model)}
             </h2>
             <p className="text-xs text-slate-500 font-mono tabular-nums">
               {doc.widthMm} × {doc.heightMm} mm · {settings.dpi} DPI · 1-битен термички излез
@@ -176,7 +177,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({
                 <div>
                   <div className="font-semibold text-slate-900">
                     {isConnected
-                      ? connection.deviceName || 'Phomemo M02 PRO'
+                      ? connection.deviceName || getPrinterModelLabel(settings.model)
                       : 'Принтерот не е поврзан'}
                   </div>
                   <div className="text-[11px] text-slate-500">
@@ -273,7 +274,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({
               {isPrinting && (
                 <div className="space-y-1.5">
                   <div className="flex justify-between text-[11px] font-medium text-[#0067C0]">
-                    <span>Се испраќа кон Phomemo M02 PRO...</span>
+                    <span>Се испраќа кон {getPrinterModelLabel(settings.model)}...</span>
                     <span className="font-mono tabular-nums">{connection.progress}%</span>
                   </div>
                   <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">

@@ -26,7 +26,7 @@ function createMainWindow() {
     height: 860,
     minWidth: 1024,
     minHeight: 680,
-    title: 'ТермоПечат — Phomemo M02 PRO',
+    title: 'ТермоПечат — Phomemo M02 PRO / M02L',
     backgroundColor: '#eef1f5',
     autoHideMenuBar: true,
     icon: path.join(__dirname, '..', 'public', 'pwa-512x512.png'),
@@ -56,7 +56,7 @@ function createMainWindow() {
     return false;
   });
 
-  // Select Phomemo M02 PRO device during Web Bluetooth scanning
+  // Select Phomemo M02 PRO / M02L device during Web Bluetooth scanning
   mainWindow.webContents.on(
     'select-bluetooth-device',
     (event, deviceList, callback) => {
@@ -64,7 +64,7 @@ function createMainWindow() {
       if (!deviceList || deviceList.length === 0) return;
 
       const phomemo = deviceList.find((d) =>
-        /phomemo|m02|m03|m110|t02/i.test(d.deviceName || '')
+        /phomemo|m02l|m02|m03|m110|t02|mr\.?in/i.test(d.deviceName || '')
       );
       if (phomemo) {
         callback(phomemo.deviceId);
@@ -80,7 +80,7 @@ function createMainWindow() {
       event.preventDefault();
       if (portList && portList.length > 0) {
         const preferred =
-          portList.find((p) => /bluetooth|phomemo|m02/i.test(p.displayName || '')) ||
+          portList.find((p) => /bluetooth|phomemo|m02l|m02/i.test(p.displayName || '')) ||
           portList[0];
         callback(preferred.portId);
       } else {

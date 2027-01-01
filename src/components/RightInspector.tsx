@@ -251,8 +251,17 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
               <div className="rounded-lg border border-[#e3e7ee] bg-[#f8fafc] p-3 text-xs">
                 <div className="font-semibold text-slate-900">
                   {connection.status === 'connected'
-                    ? connection.deviceName || 'Phomemo M02 PRO'
-                    : 'Не е поврзан'}
+                    ? connection.deviceName ||
+                      (printerSettings.model === 'm02l'
+                        ? 'Phomemo M02L'
+                        : printerSettings.model === 'm02'
+                          ? 'Phomemo M02 / T02'
+                          : 'Phomemo M02 PRO')
+                    : printerSettings.model === 'm02l'
+                      ? 'M02L · Не е поврзан'
+                      : printerSettings.model === 'm02'
+                        ? 'M02 · Не е поврзан'
+                        : 'M02 PRO · Не е поврзан'}
                 </div>
                 <div className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-500 font-mono tabular-nums">
                   <span>{printerSettings.dpi} DPI</span>

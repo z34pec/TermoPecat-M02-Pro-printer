@@ -22,6 +22,7 @@ import type {
 } from './types/label';
 import {
   BUILT_IN_TEMPLATES,
+  PRINTER_PROFILES,
   createBlankDocument,
   createDefaultBarcode,
   createDefaultImage,
@@ -50,6 +51,7 @@ import {
   disconnectPrinter,
   downloadDataUrl,
   encodeCanvasToPhomemoEscPos,
+  getPrinterModelLabel,
   sendBytesToPrinter,
 } from './lib/phomemoBluetooth';
 import {usePWAInstall} from './hooks/usePWAInstall';
@@ -412,7 +414,7 @@ export default function App() {
   const handleConnectBle = async () => {
     setConnection((c) => ({...c, status: 'connecting', errorMessage: null}));
     try {
-      const {deviceName} = await connectPhomemoBle(() => {
+      const {deviceName, detectedModel} = await connectPhomemoBle(() => {
         setConnection({
           status: 'disconnected',
           mode: null,
@@ -421,6 +423,21 @@ export default function App() {
           progress: 0,
         });
       });
+      if (detectedModel) {
+        const profile = PRINTER_PROFILES.find((p) => p.id === detectedModel);
+        if (profile) {
+          const updated: PrinterSettings = {
+            ...printerSettings,
+            model: profile.id,
+            dpi: profile.dpi,
+            printheadWidthMm: profile.printheadWidthMm,
+            chunkSizeBytes: profile.chunkSizeBytes,
+            chunkDelayMs: profile.chunkDelayMs,
+          };
+          setPrinterSettings(updated);
+          savePrinterSettings(updated);
+        }
+      }
       setConnection({
         status: 'connected',
         mode: 'ble',
@@ -428,7 +445,12 @@ export default function App() {
         errorMessage: null,
         progress: 0,
       });
-      notify(`Поврзано со ${deviceName}.`, 'success');
+      notify(
+        detectedModel
+          ? `Поврзано со ${deviceName} (автоматски поставен профил: ${getPrinterModelLabel(detectedModel)}).`
+          : `Поврзано со ${deviceName}.`,
+        'success'
+      );
     } catch (err) {
       const msg =
         err instanceof Error ? err.message : 'Неуспешно Bluetooth поврзување.';
@@ -493,7 +515,7 @@ export default function App() {
     effectiveSettings: PrinterSettings
   ) => {
     if (connection.status !== 'connected' || !connection.mode) {
-      notify('Прво поврзете го принтерот Phomemo M02 PRO.', 'error');
+      notify(`Прво поврзете го принтерот ${getPrinterModelLabel(effectiveSettings.model)}.`, 'error');
       return;
     }
     const mode = connection.mode;
@@ -570,7 +592,7 @@ export default function App() {
           w: 45,
           h: 8,
           rotation: 0,
-          text: `Phomemo M02 PRO · ${printerSettings.dpi} DPI`,
+          text: `${getPrinterModelLabel(printerSettings.model)} · ${printerSettings.dpi} DPI`,
           fontFamily: 'IBM Plex Mono',
           fontSizePt: 7.5,
           fontWeight: 500,
@@ -612,7 +634,7 @@ export default function App() {
         timestamp: new Date().toISOString(),
       })
     );
-    notify('Сликата (300 DPI PNG) е преземена.', 'success');
+    notify(`Сликата (${printerSettings.dpi} DPI PNG) е преземена.`, 'success');
   };
 
   const selectedElement = doc.elements.find((e) => e.id === selectedId) || null;

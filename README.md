@@ -1,8 +1,8 @@
 # ТермоПечат — TermoPecat
 
-> Десктоп и веб апликација за **Windows 11** за дизајнирање и печатење етикети и стикери на **Phomemo M02 PRO** термички принтер преку Bluetooth.
+> Десктоп и веб апликација за **Windows 11** за дизајнирање и печатење етикети и стикери на **Phomemo M02 PRO / M02L** термички принтер преку Bluetooth.
 >
-> A **Windows 11** desktop & web application for designing and printing labels and stickers on the **Phomemo M02 PRO** Bluetooth thermal printer.
+> A **Windows 11** desktop & web application for designing and printing labels and stickers on **Phomemo M02 PRO / M02L** Bluetooth thermal printers.
 
 **[Македонски](#македонски) · [English](#english)**
 
@@ -11,7 +11,7 @@
 
 ## Македонски
 
-**ТермоПечат** е лесна, локално-ориентирана апликација со интуитивен графички интерфејс за креирање, зачувување и печатење термички етикети, белешки и стикери на **Phomemo M02 PRO (300 DPI)** и компатибилни **M02 (203 DPI)** принтери.
+**ТермоПечат** е лесна, локално-ориентирана апликација со интуитивен графички интерфејс за креирање, зачувување и печатење термички етикети, белешки и стикери на **Phomemo M02 PRO (300 DPI / 576 точки)**, **Phomemo M02L (203 DPI / 384 точки)** и компатибилни **M02 / T02 (203 DPI)** принтери (со автоматско препознавање на моделот преку Bluetooth).
 
 ### Главни можности
 
@@ -33,7 +33,7 @@
 
 ### Инсталација на Windows 11 (Microsoft Edge / Google Chrome)
 
-1. Прво спарете го принтерот во **Windows 11 → Settings → Bluetooth & devices → Add device → Bluetooth** (`M02 PRO`).
+1. Прво спарете го принтерот во **Windows 11 → Settings → Bluetooth & devices → Add device → Bluetooth** (`M02 PRO` или `M02L`).
 2. Отворете ја апликацијата во **Microsoft Edge** или **Google Chrome**.
 3. Кликнете на иконата за инсталација во десниот дел од адресната лента (или менито → **Apps → Install this site as an app** во Edge / **Cast, save, and share → Install page as app** во Chrome).
 4. Стартувајте ја **ТермоПечат** како самостоен Windows 11 прозорец (работи и офлајн).
@@ -90,7 +90,7 @@ React 19 · TypeScript · Vite 8 · Tailwind CSS v4 · Web Bluetooth API · Web 
 
 ## English
 
-**TermoPecat** is a lightweight, local-first thermal label and sticker designer built for **Windows 11** and the **Phomemo M02 PRO (300 DPI)** Bluetooth thermal printer (also compatible with standard **M02 203 DPI** printers).
+**TermoPecat** is a lightweight, local-first thermal label and sticker designer built for **Windows 11** and **Phomemo M02 PRO (300 DPI / 576 dots)**, **Phomemo M02L (203 DPI / 384 dots)**, and compatible **M02 / T02 (203 DPI)** Bluetooth thermal printers (with automatic model detection on BLE pairing).
 
 ### Key Features
 
@@ -112,7 +112,7 @@ React 19 · TypeScript · Vite 8 · Tailwind CSS v4 · Web Bluetooth API · Web 
 
 ### Installing on Windows 11 (Microsoft Edge / Google Chrome)
 
-1. Pair your printer in **Windows 11 → Settings → Bluetooth & devices → Add device → Bluetooth** (`M02 PRO`).
+1. Pair your printer in **Windows 11 → Settings → Bluetooth & devices → Add device → Bluetooth** (`M02 PRO` or `M02L`).
 2. Open the app in **Microsoft Edge** or **Google Chrome**.
 3. Click the install icon on the right side of the address bar (or menu → **Apps → Install this site as an app** in Edge / **Cast, save, and share → Install page as app** in Chrome).
 4. Launch **TermoPecat** as a standalone offline-capable desktop window.
