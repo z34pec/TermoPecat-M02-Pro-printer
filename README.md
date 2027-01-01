@@ -6,6 +6,7 @@
 
 **[Македонски](#македонски) · [English](#english)**
 
+[Latest release](https://github.com/z34pec/TermoPecat-M02-Pro-printer/releases/tag/v1.0.0)
 ---
 
 ## Македонски
